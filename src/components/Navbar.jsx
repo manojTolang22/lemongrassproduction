@@ -224,16 +224,23 @@ export default function Header2() {
             >
               <div className="p-6 space-y-6">
                 {navItems.map((item) => (
-                  <motion.a
-                    key={item.name}
-                    href={item.href}
-                    variants={mobileItemVariants}
-                    className="block rounded-lg px-4 py-3 font-medium text-foreground hover:bg-muted"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </motion.a>
-                ))}
+  <motion.div
+    key={item.name}
+    variants={mobileItemVariants}
+    onClick={() => setIsMobileMenuOpen(false)}
+  >
+    <NavLink
+      to={item.href}
+      className={({ isActive }) =>
+        `block rounded-lg px-4 py-3 font-medium transition
+         ${isActive ? "text-green-400" : "text-foreground hover:text-foreground/80"}`
+      }
+    >
+      {item.name}
+    </NavLink>
+  </motion.div>
+))}
+
 
                 <div className="border-t border-border pt-4 space-y-3">
                   <a
